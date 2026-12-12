@@ -24,7 +24,11 @@ def workspace(tmp_path):
 
 
 @pytest.fixture
-def client(workspace):
+def client(workspace, monkeypatch):
+    # Never let a test write to the developer's real user config.
+    config_file = workspace / "user-config.json"
+    monkeypatch.setattr("gamelink.config.user_config_path", lambda: config_file)
+    monkeypatch.setattr("gamelink.web.routes.meta.user_config_path", lambda: config_file)
     with TestClient(create_app(workspace)) as test_client:
         yield test_client
 
@@ -120,6 +124,71 @@ def test_project_inspection(client, tmp_path):
     bad = client.get("/api/projects", params={"path": str(tmp_path / "nope")})
     assert bad.status_code == 400
     assert "project.godot" in bad.json()["detail"]
+
+
+def test_project_collection_add_and_remove(client, workspace):
+    listing = client.get("/api/projects").json()
+    assert listing["workspace"] == str(workspace.resolve())
+    assert listing["projects"] == []
+
+    game = workspace / "my-game"
+    (game / "scenes").mkdir(parents=True)
+    (game / "scripts").mkdir()
+    (game / "project.godot").write_text(
+        'config_version=5\n\n[application]\nconfig/name="My Game"\n'
+        'run/main_scene="res://scenes/main.tscn"\n'
+        'config/features=PackedStringArray("4.7", "GL Compatibility")\n',
+        encoding="utf-8",
+    )
+    (game / "scripts" / "main.gd").write_text("extends Node2D\n", encoding="utf-8")
+    (game / "scenes" / "main.tscn").write_text("[gd_scene format=3]\n", encoding="utf-8")
+
+    added = client.post("/api/projects", json={"path": str(game)})
+    assert added.status_code == 200
+    project = added.json()["project"]
+    assert project["name"] == "My Game"
+    assert project["managed"] is True
+    assert project["source"] == "workspace"
+    assert project["features"] == ["4.7", "GL Compatibility"]
+    assert project["counts"] == {"scripts": 1, "scenes": 1, "resources": 0}
+
+    listed = client.get("/api/projects").json()["projects"]
+    assert [item["path"] for item in listed] == [str(game.resolve())]
+    inspected = client.get("/api/projects", params={"path": str(game)}).json()
+    assert inspected["counts"]["scripts"] == 1
+
+    # Adding the same path twice is idempotent.
+    assert client.post("/api/projects", json={"path": str(game)}).status_code == 200
+    assert len(client.get("/api/projects").json()["projects"]) == 1
+
+    assert client.post("/api/projects", json={"path": str(workspace / "nope")}).status_code == 400
+
+    removed = client.delete("/api/projects", params={"path": str(game)})
+    assert removed.status_code == 200
+    assert removed.json()["removed"] == "registry"
+    assert game.is_dir()
+    assert (game / "project.godot").is_file()
+    assert client.get("/api/projects").json()["projects"] == []
+
+
+def test_external_project_registry_never_deletes_files(client):
+    added = client.post("/api/projects", json={"path": str(FIXTURE)})
+    assert added.status_code == 200
+    project = added.json()["project"]
+    assert project["managed"] is False
+    assert project["source"] == "registry"
+    assert any(
+        item["path"] == str(FIXTURE.resolve())
+        for item in client.get("/api/projects").json()["projects"]
+    )
+
+    removed = client.delete("/api/projects", params={"path": str(FIXTURE)})
+    assert removed.status_code == 200
+    assert removed.json()["removed"] == "registry"
+    assert FIXTURE.is_dir()
+    assert client.get("/api/projects").json()["projects"] == []
+
+
 
 
 def test_artifacts_reject_paths_outside_the_workspace(client):

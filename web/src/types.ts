@@ -97,6 +97,28 @@ export interface ProjectInfo {
   counts: { scripts: number; scenes: number; resources: number };
 }
 
+export interface ProjectSummary {
+  path: string;
+  name: string;
+  rel: string | null;
+  managed: boolean;
+  source: "workspace" | "registry";
+  features: string[];
+  main_scene: string | null;
+  autoloads: number;
+  counts: { scripts: number; scenes: number; resources: number };
+  files: number;
+  bytes: number;
+  truncated: boolean;
+  updated_at: number;
+  added_at: number | null;
+}
+
+export interface ProjectCollection {
+  workspace: string;
+  projects: ProjectSummary[];
+}
+
 export interface AppConfig {
   base_url: string;
   model: string;

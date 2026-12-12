@@ -6,7 +6,9 @@ import type {
   Health,
   Job,
   OptionsResponse,
+  ProjectCollection,
   ProjectInfo,
+  ProjectSummary,
 } from "./types";
 
 export class ApiError extends Error {}
@@ -50,6 +52,18 @@ export const api = {
   entries: (path?: string) =>
     request<FileListing>(`/api/fs/entries${path ? `?path=${encodeURIComponent(path)}` : ""}`),
   project: (path: string) => request<ProjectInfo>(`/api/projects?path=${encodeURIComponent(path)}`),
+
+  projects: () => request<ProjectCollection>("/api/projects"),
+  addProject: (path: string) =>
+    request<{ project: ProjectSummary }>("/api/projects", {
+      method: "POST",
+      body: JSON.stringify({ path }),
+    }),
+  removeProject: (path: string) =>
+    request<{ removed: string; path: string }>(
+      `/api/projects?path=${encodeURIComponent(path)}`,
+      { method: "DELETE" },
+    ),
 
   artifact: (path: string) =>
     request<ArtifactText>(`/api/artifacts?path=${encodeURIComponent(path)}`),

@@ -1,37 +1,15 @@
 import type { Health } from "../types";
+import { Icon } from "./Icon";
 
-interface ChipProps {
-  ok: boolean;
+export interface Crumb {
   label: string;
-  detail: string;
-  title?: string;
-  action?: string;
   onClick?: () => void;
 }
 
-function Chip({ ok, label, detail, title, action, onClick }: ChipProps) {
-  const className = `chip ${ok ? "chip-ok" : "chip-warn"}${onClick ? " chip-button" : ""}`;
-  const content = (
-    <>
-      <span className="chip-dot" />
-      {label}
-      <span className="muted">{detail}</span>
-      {action && <span className="chip-action">{action}</span>}
-    </>
-  );
-
-  if (onClick) {
-    return (
-      <button type="button" className={className} title={title} onClick={onClick}>
-        {content}
-      </button>
-    );
-  }
-  return (
-    <span className={className} title={title}>
-      {content}
-    </span>
-  );
+interface Props {
+  health: Health | null;
+  crumbs: Crumb[];
+  onOpenConfig: (section?: "godot") => void;
 }
 
 function shorten(path: string): string {
@@ -39,49 +17,73 @@ function shorten(path: string): string {
   return parts.length <= 2 ? path : `…/${parts.slice(-2).join("/")}`;
 }
 
-interface Props {
-  health: Health | null;
-  onOpenConfig: (section?: "godot") => void;
-}
-
-export function StatusBar({ health, onOpenConfig }: Props) {
+export function StatusBar({ health, crumbs, onOpenConfig }: Props) {
   return (
-    <header className="status-bar">
-      <div className="brand">
-        <strong>GameLink Agent</strong>
-        {health && <span className="muted">v{health.version}</span>}
-      </div>
-
-      <div className="chips">
-        {health ? (
-          <>
-            <Chip
-              ok={health.llm.configured}
-              label="LLM"
-              detail={health.llm.model}
-              title={health.llm.base_url}
-            />
-            <Chip
-              ok={health.godot.exists}
-              label="Godot"
-              detail={health.godot.exists ? "就绪" : "未配置"}
-              title="点击配置 Godot 引擎路径"
-              action="设置"
-              onClick={() => onOpenConfig("godot")}
-            />
-            <Chip ok={Boolean(health.deploy.host)} label="部署" detail={health.deploy.host ?? "未配置"} />
-            <span className="chip chip-plain" title={health.workspace}>
-              工作区 {shorten(health.workspace)}
+    <header className="topbar">
+      <nav className="crumbs" aria-label="位置">
+        {crumbs.map((crumb, index) => {
+          const last = index === crumbs.length - 1;
+          return (
+            <span key={`${crumb.label}-${index}`} className="crumb">
+              {index > 0 && <Icon name="chevronRight" size={13} />}
+              {crumb.onClick && !last ? (
+                <button type="button" className="crumb-link" onClick={crumb.onClick}>
+                  {crumb.label}
+                </button>
+              ) : (
+                <span className="crumb-current">{crumb.label}</span>
+              )}
             </span>
-          </>
-        ) : (
-          <span className="chip chip-bad">未连接到后端</span>
-        )}
-      </div>
+          );
+        })}
+      </nav>
 
-      <button type="button" className="btn btn-accent" onClick={() => onOpenConfig()}>
-        配置
-      </button>
+      <div className="topbar-right">
+        <span className={`live-pill ${health ? "is-live" : "is-offline"}`}>
+          <span className="live-dot" />
+          {health ? "本地管线在线" : "等待后端"}
+        </span>
+
+        {health && (
+          <div className="topbar-meters">
+            <span
+              className={`meter meter-${health.llm.configured ? "ok" : "warn"}`}
+              title={health.llm.base_url}
+            >
+              <Icon name="sparkles" size={13} />
+              {health.llm.model}
+            </span>
+            <span
+              className={`meter meter-${health.godot.exists ? "ok" : "warn"}`}
+              title={health.godot.bin ?? "未配置 Godot 引擎路径"}
+            >
+              <Icon name="cpu" size={13} />
+              {health.godot.exists ? "Godot 就绪" : "Godot 未配置"}
+            </span>
+            <span
+              className={`meter meter-${health.deploy.host ? "ok" : "muted"}`}
+              title={health.deploy.host ?? "未配置部署目标"}
+            >
+              <Icon name="globe" size={13} />
+              {health.deploy.host ?? "未配置部署"}
+            </span>
+            <span className="meter meter-muted" title={health.workspace}>
+              <Icon name="folder" size={13} />
+              {shorten(health.workspace)}
+            </span>
+          </div>
+        )}
+
+        <button
+          type="button"
+          className="btn btn-quiet btn-icon"
+          onClick={() => onOpenConfig()}
+          title="打开配置"
+          aria-label="打开配置"
+        >
+          <Icon name="gear" size={17} />
+        </button>
+      </div>
     </header>
   );
 }

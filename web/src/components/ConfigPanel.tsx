@@ -97,7 +97,7 @@ export function ConfigPanel({ onClose, focus }: Props) {
               ref={godotRef}
               aria-label="Godot 引擎路径"
               value={godotBin}
-              placeholder="C:\\D\\GodotEngine\\Godot_v4.x-stable_win64_console.exe"
+              placeholder={"C:\\D\\GodotEngine\\Godot_v4.x-stable_win64_console.exe"}
               onChange={(event) => setGodotBin(event.target.value)}
             />
             <button

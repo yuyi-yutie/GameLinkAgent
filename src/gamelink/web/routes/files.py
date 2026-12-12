@@ -10,8 +10,7 @@ import yaml
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from gamelink.errors import GameLinkError, SpecValidationError
-from gamelink.ingest import GodotProject
+from gamelink.errors import SpecValidationError
 from gamelink.spec.io import (
     ARCHITECTURE_FILENAME,
     PROTOCOL_FILENAME,
@@ -81,23 +80,6 @@ def list_dirs(request: Request, path: str | None = None) -> dict[str, Any]:
 def list_entries(request: Request, path: str | None = None) -> dict[str, Any]:
     """Directory entries plus ``.exe`` files, for picking a Godot executable."""
     return _browse(_current_dir(request, path), include_files=True)
-
-
-@router.get("/projects")
-def inspect(request: Request, path: str) -> dict[str, Any]:
-    try:
-        found = GodotProject.discover(path)
-    except GameLinkError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return {
-        **found.to_dict(),
-        "file_tree": found.file_tree(),
-        "counts": {
-            "scripts": len(found.scripts),
-            "scenes": len(found.scenes),
-            "resources": len(found.resources),
-        },
-    }
 
 
 def _validate_text(target: Path, text: str) -> None:

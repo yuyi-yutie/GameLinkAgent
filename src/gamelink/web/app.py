@@ -14,7 +14,7 @@ from gamelink import __version__
 from gamelink.errors import GameLinkError
 from gamelink.pipeline.jobs import JobManager
 from gamelink.resources import static_root
-from gamelink.web.routes import files, jobs, meta
+from gamelink.web.routes import files, jobs, meta, projects
 from gamelink.web.security import LocalOnlyMiddleware
 
 BUILD_HINT = """<!doctype html>
@@ -47,6 +47,7 @@ def create_app(workspace: str | Path | None = None) -> FastAPI:
     app.include_router(meta.router)
     app.include_router(files.router)
     app.include_router(jobs.router)
+    app.include_router(projects.router)
 
     @app.exception_handler(GameLinkError)
     async def gamelink_error(request: Request, exc: GameLinkError) -> JSONResponse:
