@@ -1,0 +1,24 @@
+generated 8 files into out\report-gen
+  export_presets.cfg
+  scripts\network_manager.gd
+  scripts\main.gd
+  scripts\snake.gd
+  project.godot
+  gamelink\protocol.spec.yaml
+  gamelink\server-architecture.spec.yaml
+  gamelink\server.json
+──────────────────────────── Manual work required ─────────────────────────────
+  TODO  res://scripts/main.gd::_unhandled_input -> 方向输入采集
+  TODO  res://scripts/main.gd::_process -> 步进累加循环
+  TODO  res://scripts/main.gd::_step -> 单步移动/碰撞/进食判定
+  TODO  res://scripts/main.gd::_spawn_food -> 食物随机生成
+  TODO  res://scripts/main.gd::_end_game -> 终局判定与事件广播
+  TODO  res://scripts/main.gd::_update_score -> 分数文本更新
+  TODO  res://scripts/main.gd::_restart -> 整局重开（由 request_restart 触发）
+  TODO  res://scripts/main.gd::_draw -> 棋盘与蛇身绘制
+  TODO  res://scripts/main.gd::_ready -> 启动与 ENet 初始化分支
+  TODO  res://scripts/snake.gd::set_direction -> 蛇方向设置与反向校验
+  TODO  res://scripts/snake.gd::advance -> 蛇前进与生长
+  TODO  res://scripts/snake.gd::next_cell -> 下一格预测
+  TODO  res://scripts/snake.gd::occupies -> 占位与自身碰撞查询
+  TODO  res://scripts/snake.gd::body_without_head -> 蛇身（去头）查询

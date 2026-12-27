@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box} html,body{margin:0;background:#e9eef2;font-family:"Microsoft YaHei",sans-serif;color:#d7e6eb}
+.canvas{width:1600px;height:820px;padding:28px 30px;background:linear-gradient(145deg,#eaf1f4,#dde7ec)}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;color:#17313d}
+.head h1{margin:0;font-size:25px} .head span{font-size:14px;color:#5d7480}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;height:720px}
+.win{background:#0a171f;border:1px solid #233e4a;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(18,38,50,.22);display:flex;flex-direction:column}
+.bar{height:40px;background:#10232d;display:flex;align-items:center;padding:0 16px;gap:8px;border-bottom:1px solid #213a46}
+.lamp{width:11px;height:11px;border-radius:50%} .r{background:#ef6a5e} .y{background:#f2bf4f} .g{background:#4fc08d}
+.bar .t{margin-left:8px;color:#9ebac3;font-size:13px;font-family:Consolas,monospace}
+.body{padding:16px 18px;font-family:Consolas,"Microsoft YaHei",monospace;font-size:16.5px;line-height:1.52;overflow:hidden}
+.ln{white-space:pre-wrap;word-break:break-word;color:#c6d9df} .ln.cmd{color:#7fe3d1;font-weight:700} .ln.ok{color:#7ee2a8} .ln.dim{color:#75909a}
+.note{padding:10px 18px;font-size:13px;color:#9ebac3;border-top:1px solid #213a46;background:#0d1e27}
+</style></head><body><div class="canvas">
+<div class="head"><h1>headless 服务端 + 客户端联机实测</h1><span>Godot 4.7.2 · 生成工程 out/server · ENet/UDP 7000 · 客户端自动机器人经 RPC 发送方向意图</span></div>
+<div class="cols">
+  <div class="win"><div class="bar"><i class="lamp r"></i><i class="lamp y"></i><i class="lamp g"></i><div class="t">服务端 · snake-single-server.exe --headless --server</div></div><div class="body"><div class="ln">PS&gt; .\dist\snake-single-server.exe --headless --server --debug-net</div>
+<div class="ln dim">Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org</div>
+<div class="ln">&nbsp;</div>
+<div class="ln ok">GameLink: server started (id 1)</div>
+<div class="ln ok">GameLink: spawning snake for peer 1</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (15, 7) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (18, 7) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (9, 13) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (12, 13) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (15, 13) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (18, 13) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (11, 12) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (8, 12) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (5, 12) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (2, 12) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (14, 15) score 0</div>
+<div class="ln ok">GameLink: spawning snake for peer 1950333503</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (17, 15) score 0</div>
+<div class="ln">GameLink[net]: peer 1950333503 len 3 head (16, 8) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (11, 9) score 0</div></div><div class="note">服务端在 peer 连接后生成蛇实体，并按 15 Hz tick 推进权威状态。</div></div>
+  <div class="win"><div class="bar"><i class="lamp r"></i><i class="lamp y"></i><i class="lamp g"></i><div class="t">客户端 · Godot headless --join 127.0.0.1 --autopilot</div></div><div class="body"><div class="ln">PS&gt; godot --headless --path out\server -- --join 127.0.0.1 --autopilot --debug-net</div>
+<div class="ln dim">Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org</div>
+<div class="ln">&nbsp;</div>
+<div class="ln ok">GameLink: connected to server as id 1950333503</div>
+<div class="ln ok">GameLink: spawning snake for peer 1</div>
+<div class="ln ok">GameLink: spawning snake for peer 1950333503</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (19, 15) score 0</div>
+<div class="ln">GameLink[net]: peer 1950333503 len 3 head (16, 6) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (9, 9) score 0</div>
+<div class="ln">GameLink[net]: peer 1950333503 len 3 head (16, 3) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (6, 9) score 0</div>
+<div class="ln">GameLink[net]: peer 1950333503 len 3 head (13, 3) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (3, 9) score 0</div>
+<div class="ln">GameLink[net]: peer 1950333503 len 3 head (13, 6) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (3, 2) score 0</div>
+<div class="ln">GameLink[net]: peer 1950333503 len 3 head (17, 6) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (3, 5) score 0</div>
+<div class="ln">GameLink[net]: peer 1950333503 len 3 head (6, 11) score 0</div>
+<div class="ln">GameLink[net]: peer 1 len 3 head (3, 8) score 0</div>
+<div class="ln">GameLink[net]: peer 1950333503 len 3 head (6, 14) score 0</div></div><div class="note">客户端通过 JSON 状态同步看到两条蛇的位置、长度与分数，并持续发送 input_direction RPC。</div></div>
+</div></div></body></html>

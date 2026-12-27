@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+GameLink: connected to server as id 1950333503
+GameLink: spawning snake for peer 1
+GameLink: spawning snake for peer 1950333503
+GameLink[net]: peer 1 len 3 head (19, 15) score 0
+GameLink[net]: peer 1950333503 len 3 head (16, 6) score 0
+GameLink[net]: peer 1 len 3 head (9, 9) score 0
+GameLink[net]: peer 1950333503 len 3 head (16, 3) score 0
+GameLink[net]: peer 1 len 3 head (6, 9) score 0
+GameLink[net]: peer 1950333503 len 3 head (13, 3) score 0
+GameLink[net]: peer 1 len 3 head (3, 9) score 0
+GameLink[net]: peer 1950333503 len 3 head (13, 6) score 0
+GameLink[net]: peer 1 len 3 head (3, 2) score 0
+GameLink[net]: peer 1950333503 len 3 head (17, 6) score 0
+GameLink[net]: peer 1 len 3 head (3, 5) score 0
+GameLink[net]: peer 1950333503 len 3 head (6, 11) score 0
+GameLink[net]: peer 1 len 3 head (3, 8) score 0
+GameLink[net]: peer 1950333503 len 3 head (6, 14) score 0
+GameLink[net]: peer 1 len 3 head (3, 11) score 0
+GameLink[net]: peer 1950333503 len 3 head (9, 14) score 0
+GameLink[net]: peer 1 len 3 head (3, 14) score 0
+GameLink[net]: peer 1950333503 len 3 head (9, 11) score 0
+GameLink[net]: peer 1 len 3 head (3, 17) score 0
+GameLink[net]: peer 1950333503 len 3 head (12, 11) score 0
+GameLink[net]: peer 1 len 3 head (14, 16) score 0
+GameLink[net]: peer 1950333503 len 3 head (16, 11) score 0
+GameLink[net]: peer 1 len 3 head (14, 13) score 0
+GameLink[net]: peer 1950333503 len 3 head (16, 14) score 0
+GameLink[net]: peer 1 len 3 head (14, 10) score 0
+GameLink[net]: peer 1950333503 len 3 head (13, 14) score 0
+GameLink[net]: peer 1 len 3 head (14, 7) score 0
+GameLink[net]: peer 1950333503 len 3 head (10, 14) score 0
+GameLink[net]: peer 1 len 3 head (14, 4) score 0
+GameLink[net]: peer 1950333503 len 3 head (10, 17) score 0
+GameLink[net]: peer 1 len 3 head (14, 0) score 0
+GameLink[net]: peer 1950333503 len 3 head (6, 17) score 0
+GameLink[net]: peer 1 len 3 head (4, 11) score 0
+GameLink[net]: peer 1950333503 len 3 head (6, 14) score 0
+GameLink[net]: peer 1 len 3 head (1, 11) score 0
+GameLink[net]: peer 1950333503 len 3 head (6, 11) score 0
+GameLink[net]: peer 1 len 3 head (17, 8) score 0
+GameLink[net]: peer 1950333503 len 3 head (3, 11) score 0

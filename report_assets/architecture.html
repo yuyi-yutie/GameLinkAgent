@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f4f7f9; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color: #14212b; }
+  .canvas { width: 1600px; height: 1120px; padding: 34px 40px 30px; background:
+      radial-gradient(1200px 500px at 80% -10%, #dff3ee 0%, rgba(223,243,238,0) 65%),
+      linear-gradient(180deg, #f8fbfc 0%, #f3f7f9 100%); position: relative; overflow: hidden; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; }
+  .title { font-size: 34px; font-weight: 800; letter-spacing: 1px; }
+  .title span { color: #0f7a6c; }
+  .subtitle { margin-top: 7px; font-size: 16px; color: #556672; }
+  .tech { display: flex; gap: 8px; padding-bottom: 6px; }
+  .chip { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #e8f3f1; color: #0d6b60; border: 1px solid #c9e3de; }
+  .chip.dark { background: #102a33; color: #d8f3ec; border-color: #102a33; }
+
+  .flow { display: grid; grid-template-columns: 208px 1fr 286px; gap: 18px; height: 804px; }
+  .input-col { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .card { background: #fff; border: 1px solid #dbe5ea; border-radius: 16px; box-shadow: 0 8px 24px rgba(21,45,60,.06); }
+  .input-card { padding: 20px 18px; border-top: 5px solid #1f9b89; }
+  .kicker { font-size: 11px; font-weight: 800; letter-spacing: 1.6px; color: #8a9aa5; text-transform: uppercase; }
+  .input-card h3 { margin: 8px 0 8px; font-size: 21px; }
+  .input-card p { margin: 0; font-size: 13px; line-height: 1.65; color: #566873; }
+  .file { margin-top: 12px; background: #f1f6f8; border-radius: 9px; padding: 8px 10px; font-family: Consolas, monospace; font-size: 12px; color: #2e4b57; line-height: 1.65; }
+  .arrow-v { text-align: center; color: #0f8b7b; font-size: 30px; line-height: 1; font-weight: 800; }
+  .output-card { padding: 18px; border-top: 5px solid #152a35; background: #102a33; color: #e8f6f3; border-color: #102a33; }
+  .output-card .kicker { color: #7bc9bc; }
+  .output-card h3 { margin: 8px 0 7px; font-size: 19px; }
+  .output-card p { margin: 0; font-size: 12.5px; line-height: 1.6; color: #b9d5d1; }
+  .output-card .file { background: rgba(255,255,255,.08); color: #d7f2ec; font-size: 10.3px; }
+
+  .layers { display: flex; flex-direction: column; gap: 10px; }
+  .layer { display: grid; grid-template-columns: 218px 1fr; gap: 0; min-height: 150px; overflow: hidden; }
+  .layer-head { padding: 15px 16px; color: #fff; display: flex; flex-direction: column; justify-content: center; }
+  .layer-head .num { font-size: 12px; font-weight: 800; opacity: .8; letter-spacing: 1.2px; }
+  .layer-head h2 { margin: 4px 0 4px; font-size: 20px; }
+  .layer-head small { font-size: 12px; opacity: .9; line-height: 1.5; }
+  .layer-body { padding: 13px 18px; background: #fff; }
+  .layer-body h4 { margin: 0 0 6px; font-size: 15px; color: #15303b; }
+  .layer-body p { margin: 0; font-size: 13px; line-height: 1.62; color: #586b76; }
+  .layer-body code, .layer-body .code { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 12px; background: #eef4f6; color: #0f5f55; border-radius: 5px; padding: 1px 5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; background: #f1f6f8; color: #36515e; border: 1px solid #e0e9ee; }
+  .l1 .layer-head { background: linear-gradient(135deg,#1b6f8a,#2597a8); }
+  .l2 .layer-head { background: linear-gradient(135deg,#5b4bb7,#7a65d6); }
+  .l3 .layer-head { background: linear-gradient(135deg,#b26b17,#d8902b); }
+  .l4 { min-height: 200px; }
+  .l4 .layer-head { background: linear-gradient(135deg,#0e6b5e,#159681); }
+  .l4 .layer-body { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .subbox { background: #f5f9fa; border: 1px solid #deeaee; border-radius: 10px; padding: 10px 12px; }
+  .subbox .small-title { font-size: 11px; font-weight: 800; color: #0e7b6c; letter-spacing: .5px; margin-bottom: 4px; }
+  .subbox p { font-size: 12.3px; }
+  .mini-flow { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 12px; font-weight: 700; color: #21414d; }
+  .mini-flow b { color: #0e7b6c; font-size: 16px; }
+  .layer-arrow { height: 16px; margin: -2px 0; text-align: center; color: #0f8b7b; font-size: 22px; line-height: 16px; font-weight: 800; }
+
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .verify-card { padding: 18px; border-top: 5px solid #c24b4b; flex: 1; }
+  .verify-card h3 { margin: 8px 0 7px; font-size: 20px; }
+  .verify-card > p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.65; color: #596b76; }
+  .verify-round { background: #f2f7f9; border-radius: 11px; padding: 11px 12px; margin-top: 9px; }
+  .mono { font-family: Consolas, monospace; font-size: 12px; line-height: 1.65; color: #22434f; }
+  .badge-line { display: flex; align-items: center; gap: 7px; font-size: 12.5px; margin-top: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.red { background: #d85757; } .dot.amber { background: #d99135; } .dot.green { background: #1a9b7f; }
+  .side-card { padding: 16px 18px; }
+  .side-card h3 { margin: 6px 0 6px; font-size: 17px; }
+  .side-card p { margin: 0; font-size: 12.4px; line-height: 1.62; color: #586b76; }
+  .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+  .principle { background: #eff7f5; border-radius: 8px; padding: 7px 8px; font-size: 12px; font-weight: 700; color: #0e6b60; text-align: center; }
+
+  .bottom { margin-top: 16px; border-radius: 16px; background: #102a33; color: #e9f6f3; padding: 14px 20px; display: grid; grid-template-columns: 152px 1fr 1fr 1.15fr; gap: 14px; align-items: center; height: 112px; }
+  .bottom .label { font-size: 12px; font-weight: 800; color: #76c9bc; letter-spacing: 1.2px; line-height: 1.5; }
+  .front { border-left: 1px solid rgba(255,255,255,.14); padding-left: 14px; }
+  .front b { display: block; font-size: 14px; margin-bottom: 3px; }
+  .front span { font-size: 11.7px; line-height: 1.55; color: #b6d4d0; display: block; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="top">
+    <div>
+      <div class="title">GameLink Agent <span>总体架构</span></div>
+      <div class="subtitle">网络语义驱动的游戏服务端自动生成与部署智能体 —— 从 Godot 单机工程到可部署的 headless 权威服务端</div>
+    </div>
+    <div class="tech">
+      <div class="chip dark">Python 3.10+</div>
+      <div class="chip">FastAPI</div>
+      <div class="chip">React</div>
+      <div class="chip">Godot 4</div>
+      <div class="chip">OpenAI 兼容 LLM</div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="input-col">
+      <div class="card input-card">
+        <div class="kicker">INPUT · 输入</div>
+        <h3>Godot 单机工程</h3>
+        <p>开发者现有的 Godot 4 项目，只读扫描，不改动原始目录。</p>
+        <div class="file">project.godot<br>.gd / .tscn / .tres<br>autoload · 输入映射</div>
+      </div>
+      <div class="arrow-v">↓</div>
+      <div class="card input-card" style="border-top-color:#7a65d6">
+        <div class="kicker">OPTIONS · 设计师选项</div>
+        <h3>8 项生成约束</h3>
+        <p>权威模型、同步机制、传输层、房间模式、人数、Tick 率、持久化、部署目标。</p>
+      </div>
+      <div class="arrow-v">↓</div>
+      <div class="card output-card">
+        <div class="kicker">OUTPUT · 输出</div>
+        <h3>可部署服务端包</h3>
+        <p>headless 单文件服务端 + 部署说明 + 防火墙/服务脚本。</p>
+        <div class="file">dist/<br>├ snake-single-server.exe<br>├ 使用说明.md<br>└ scripts/*.ps1</div>
+      </div>
+    </div>
+
+    <div class="layers">
+      <div class="layer l1">
+        <div class="layer-head">
+          <div class="num">LAYER 01</div>
+          <h2>代码摄入层</h2>
+          <small>ingest/godot.py</small>
+        </div>
+        <div class="layer-body">
+          <h4>GodotProject.discover()：把工程变成可分析的“事实清单”</h4>
+          <p>解析 <code>project.godot</code> 的工程名、主场景与 autoload，递归收集脚本 / 场景 / 资源 / 着色器，跳过缓存目录；生成文件树与带长度上限的文本摘要。</p>
+          <div class="tags"><span class="tag">工程结构解析</span><span class="tag">autoload 提取</span><span class="tag">摘要 ≤ 60k 字符</span><span class="tag">无需 LLM</span></div>
+        </div>
+      </div>
+      <div class="layer-arrow">↓</div>
+
+      <div class="layer l2">
+        <div class="layer-head">
+          <div class="num">LAYER 02</div>
+          <h2>语义分析层</h2>
+          <small>analyze/analyzer.py · llm.py · prompts.py</small>
+        </div>
+        <div class="layer-body">
+          <h4>LLM 读懂玩法：划分权威边界，提取网络语义</h4>
+          <p>把工程摘要、8 项设计选项与两份 JSON Schema 组装为提示词；以流式方式调用 OpenAI 兼容端点，优先启用 JSON 模式，不支持的端点自动降级为“字符串感知的括号匹配”解析器。</p>
+          <div class="tags"><span class="tag">权威逻辑识别</span><span class="tag">表现逻辑剥离</span><span class="tag">C2S / S2C 消息设计</span><span class="tag">refactors 改造清单</span><span class="tag">中文分析报告</span></div>
+        </div>
+      </div>
+      <div class="layer-arrow">↓</div>
+
+      <div class="layer l3">
+        <div class="layer-head">
+          <div class="num">LAYER 03</div>
+          <h2>规格生成层</h2>
+          <small>spec/io.py · models.py · schemas/</small>
+        </div>
+        <div class="layer-body">
+          <h4>两份 YAML 规格成为唯一契约，先生成、再校验、后落码</h4>
+          <div style="display:flex; gap:10px; margin-top:5px;">
+            <div class="subbox" style="flex:1"><div class="small-title">protocol.spec.yaml · 协议契约</div><p>传输方式、C2S/S2C 消息（id / rpc_mode / transfer / params）、权威节点与复制字段。</p></div>
+            <div class="subbox" style="flex:1"><div class="small-title">server-architecture.spec.yaml · 架构契约</div><p>authority_model、tick_rate、场景与 autoload、spawns、refactors（move_to_server / convert_to_rpc / keep_on_client / review）。</p></div>
+          </div>
+          <div class="tags" style="margin-top:9px"><span class="tag">JSON Schema 校验门禁</span><span class="tag">非法输出直接拦截</span><span class="tag">版本化可审阅资产</span></div>
+        </div>
+      </div>
+      <div class="layer-arrow">↓</div>
+
+      <div class="layer l4">
+        <div class="layer-head">
+          <div class="num">LAYER 04</div>
+          <h2>生成与部署层</h2>
+          <small>generate/godot.py · deploy/windows.py</small>
+        </div>
+        <div class="layer-body">
+          <div class="subbox">
+            <div class="small-title">GENERATE · 模板驱动 × 规格驱动</div>
+            <p>复制原工程并注入网络层：<code>NetworkManager</code> autoload、<code>main.gd</code> 权威主控、<code>snake.gd</code> 实体、<code>MultiplayerSpawner / Synchronizer</code>、<code>@rpc</code> 与导出预设；RPC 名称直接取自规格。</p>
+            <div class="mini-flow">规格 <b>→</b> 8 个写入文件 <b>→</b> out/server</div>
+          </div>
+          <div class="subbox">
+            <div class="small-title">DEPLOY · Godot CLI 一键打包</div>
+            <p>先 <code>--import</code> 建立导入缓存，再以 <code>--export-release "Dedicated Server"</code> 导出 headless 单文件服务端；同时渲染部署说明与 PowerShell 脚本，不触碰远端服务器。</p>
+            <div class="mini-flow">工程 <b>→</b> dist/ 自包含部署包 <b>→</b> 人工上线</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card verify-card">
+        <div class="kicker">GROUND TRUTH · 可靠性闭环</div>
+        <h3>gla verify 一致性校验</h3>
+        <p>LLM 可能幻觉或遗漏。校验器不手写解析器，而是启动 headless Godot，以引擎内省出的真实 <code>@rpc</code>、autoload、同步器与生成器配置为基准事实。</p>
+        <div class="verify-round">
+          <div class="mono">规格（待校验）<br>protocol.spec.yaml<br>server-architecture.spec.yaml</div>
+          <div class="badge-line"><span class="dot amber"></span>逐条核对 messages / state / 节点配置</div>
+          <div class="badge-line"><span class="dot red"></span>虚构项：规格有、工程无</div>
+          <div class="badge-line"><span class="dot green"></span>遗漏项：工程有、规格无</div>
+        </div>
+        <p style="margin-top:12px">实测可在生成工程中定位规格写了但尚未落码的消息（如 <code>request_restart</code>、<code>snake_died</code>），把“生成器当前覆盖范围”变成可追踪的工程待办。</p>
+      </div>
+      <div class="card side-card">
+        <div class="kicker">DESIGN PRINCIPLES</div>
+        <h3>三个支点</h3>
+        <div class="principles">
+          <div class="principle">显式语义</div>
+          <div class="principle">规格契约</div>
+          <div class="principle">引擎原生</div>
+          <div class="principle">人机协同</div>
+        </div>
+        <p style="margin-top:10px">白盒分析信噪比高；网络层自动生成，核心玩法由开发者确认补全。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="label">双前端<br>统一管线</div>
+    <div class="front">
+      <b>CLI · gla</b>
+      <span>inspect / analyze / generate / verify / deploy / config / doctor，Rich 进度与流式推理。</span>
+    </div>
+    <div class="front">
+      <b>Web UI · React + FastAPI</b>
+      <span>五步向导、规格在线审阅、任务历史、SSE 实时日志、取消与重跑。</span>
+    </div>
+    <div class="front">
+      <b>共享内核：Pipeline Service + JobManager</b>
+      <span>事件写入 events.jsonl，可按序号回放；任务状态、产物与 TODO 全程留痕，CLI 与 Web 共用同一套管线服务。</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

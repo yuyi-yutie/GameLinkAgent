@@ -1,0 +1,5 @@
+正在用 Godot 内省校验规格与实现…
+  warning spec message 'game_over' has no matching RPC in project
+  warning spec message 'game_restarted' has no matching RPC in project
+  warning spec message 'request_restart' has no matching RPC in project
+  warning spec message 'snake_died' has no matching RPC in project

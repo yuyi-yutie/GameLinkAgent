@@ -1,0 +1,6 @@
+Snake Single  
+(C:\Users\qfwjy\Documents\GitHub\GameLinkAgent\examples\snake-single)
+  features:   4.7, GL Compatibility
+  main scene: res://scenes/main.tscn
+  autoloads:  -
+  files:      2 scripts, 1 scenes, 0 resources
